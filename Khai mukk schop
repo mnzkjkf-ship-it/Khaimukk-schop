@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KHAI MUKK SCHOP ♡ เช่าแอปสตรีมมิง & ChatGPT Go</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FFF7F0;
+      --bg-pink: #FFD6E0;
+      --bg-blush: #FFE8EF;
+      --surface: #FFFFFF;
+      --berry: #5C1A33;
+      --berry-soft: #873957;
+      --rose: #E55B85;
+      --rose-deep: #C93E6A;
+      --mint: #239B72;
+      --border: #F7C6D4;
+      --shadow: 0 12px 30px rgba(92, 26, 51, 0.08);
+      --shadow-sm: 0 4px 14px rgba(92, 26, 51, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 214, 224, 0.9), transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(255, 232, 239, 0.95), transparent 45%),
+        var(--bg-cream);
+      color: var(--berry);
+      min-height: 100vh;
+      padding-bottom: 96px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #FFE6EE 0%, #FFF7F0 55%, #FFDCE6 100%);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--rose-deep);
+      border: 1.5px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--berry);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--berry-soft);
+      max-width: 620px;
+      margin: 0 auto 18px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(201, 62, 106, 0.28);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--berry);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Controls */
+    .controls {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--berry);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--rose);
+      background: #FFFFFF;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--berry);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill.active {
+      background: var(--berry);
+      color: #FFFFFF;
+      border-color: var(--berry);
+    }
+
+    /* App Sections */
+    .sections {
+      margin-top: 24px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+
+    .app-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .app-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--berry);
+    }
+
+    .app-sub {
+      font-size: 13px;
+      color: var(--berry-soft);
+    }
+
+    .group-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--rose-deep);
+      margin: 12px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .plan-box {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plan-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--berry);
+      line-height: 1.45;
+    }
+
+    .plan-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-tag {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--rose-deep);
+    }
+
+    .add-btn {
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: none;
+      background: var(--berry);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background: var(--rose-deep);
+    }
+
+    /* Floating Cart Bar */
+    .cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92%, 680px);
+      background: var(--berry);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 14px 18px;
+      box-shadow: 0 14px 32px rgba(92, 26, 51, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 40;
+    }
+
+    .cart-summary {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .cart-summary span {
+      color: #FFD6E0;
+      font-weight: 800;
+    }
+
+    /* Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 10, 24, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(100%, 440px);
+      background: var(--bg-cream);
+      height: 100%;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.16);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .cart-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .cart-item {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-pink);
+      color: var(--berry);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    textarea.order-box {
+      width: 100%;
+      min-height: 150px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--berry);
+      background: #FFFFFF;
+      resize: vertical;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      text-align: center;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      color: var(--berry-soft);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      background: var(--berry);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: all 0.2s ease;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast">คัดลอกข้อความเรียบร้อยแล้วค่ะ</div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">🩷🍓🎀🌷 KHAI MUKK SCHOP</div>
+      <h1>รวมเรทแอปสตรีมมิง & ChatGPT Go</h1>
+      <p>เลือกดูเรทราคาแยกแต่ละแอปได้ครบทุกแพ็กเกจ กดเพิ่มลงตะกร้า คำนวณยอดรวมอัตโนมัติ และส่งข้อความสั่งซื้อผ่าน LINE ได้ทันทีค่ะ</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://line.me/ti/p/mfJaCND3Hm" target="_blank" rel="noopener noreferrer">
+          💌 สั่งซื้อทาง LINE
+        </a>
+        <button class="btn btn-secondary" type="button" onclick="copyFullPriceList()">
+          📋 คัดลอกเรททั้งหมดแยกแอป
+        </button>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="search-row">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="text"
+          placeholder="ค้นหาชื่อแอปหรือแพ็กเกจ เช่น Netflix, จอหาร, 30 วัน, ChatGPT Go..."
+          oninput="renderStore()"
+        />
+      </div>
+      <div class="pill-row" id="categoryPills"></div>
+      <div class="pill-row" id="appPills"></div>
+    </section>
+
+    <main class="sections" id="storeSections"></main>
+
+    <footer class="footer-note">
+      <strong>🎀 ORDER NOW ♡ KHAI MUKK SCHOP ♡</strong><br />
+      ติดต่อไลน์เพื่อทำการสั่งซื้อ: <a href="https://line.me/ti/p/mfJaCND3Hm" target="_blank" rel="noopener noreferrer">https://line.me/ti/p/mfJaCND3Hm</a><br />
+      ขอบคุณที่สนับสนุนร้านเล็ก ๆ ของเรานะคะ 🩷🍓🎀🌷
+    </footer>
+  </div>
+
+  <div class="cart-bar">
+    <div class="cart-summary">
+      ตะกร้า: <span id="cartCount">0</span> รายการ · รวม <span id="cartTotal">0฿</span>
+    </div>
+    <button class="btn btn-primary" type="button" onclick="toggleDrawer(true)">
+      ดูตะกร้า & สรุปออเดอร์
+    </button>
+  </div>
+
+  <div class="backdrop" id="drawerBackdrop" onclick="handleBackdropClick(event)">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h2>🛒 สรุปรายการสั่งซื้อ</h2>
+        <button class="btn btn-secondary" type="button" onclick="toggleDrawer(false)">ปิด</button>
+      </div>
+
+      <div class="cart-list" id="cartList"></div>
+
+      <div>
+        <label for="orderSummaryText" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">
+          ข้อความสำหรับส่งให้ร้านทาง LINE:
+        </label>
+        <textarea id="orderSummaryText" class="order-box" readonly></textarea>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-secondary" style="flex:1;" type="button" onclick="copyOrderText()">
+          คัดลอกข้อความ
+        </button>
+        <a class="btn btn-primary" style="flex:1;" href="https://line.me/ti/p/mfJaCND3Hm" target="_blank" rel="noopener noreferrer">
+          เปิด LINE สั่งซื้อ
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const LINE_LINK = "https://line.me/ti/p/mfJaCND3Hm";
+
+    const CATALOG = [
+      {
+        id: "netflix",
+        category: "netflix",
+        name: "NETFLIX",
+        badge: "N",
+        color: "#E50914",
+        subtitle: "แยกหมวด NON-CLAIM (ไม่รับเคลม) และ CLAIM (รับเคลม)",
+        groups: [
+          {
+            label: "♡ NON-CLAIM | ไม่รับเคลม ♡",
+            items: [
+              { id: "nf-nc-1d-s", name: "Netflix 1 วัน จอหาร", price: 10 },
+              { id: "nf-nc-1d-tv", name: "Netflix 1 วัน TV จอหาร", price: 13 },
+              { id: "nf-nc-2d-s", name: "Netflix 2 วัน จอหาร", price: 15 },
+              { id: "nf-nc-2d-tv", name: "Netflix 2 วัน TV จอหาร", price: 22 },
+              { id: "nf-nc-3d-s", name: "Netflix 3 วัน จอหาร", price: 20 },
+              { id: "nf-nc-3d-tv", name: "Netflix 3 วัน TV จอหาร", price: 30 },
+              { id: "nf-nc-7d-s", name: "Netflix 7 วัน จอหาร", price: 27 },
+              { id: "nf-nc-7d-tv", name: "Netflix 7 วัน TV จอหาร", price: 39 },
+              { id: "nf-nc-7d-p", name: "Netflix 7 วัน จอส่วนตัว", price: 32 },
+              { id: "nf-nc-7d-ptv", name: "Netflix 7 วัน TV จอส่วนตัว", price: 42 }
+            ]
+          },
+          {
+            label: "♡ CLAIM | รับเคลม ♡",
+            items: [
+              { id: "nf-c-1d-s", name: "Netflix 1 วัน จอหาร", price: 13 },
+              { id: "nf-c-1d-tv", name: "Netflix 1 วัน TV จอหาร", price: 20 },
+              { id: "nf-c-2d-s", name: "Netflix 2 วัน จอหาร", price: 17 },
+              { id: "nf-c-3d-tv", name: "Netflix 3 วัน TV จอหาร", price: 30 },
+              { id: "nf-c-7d-p", name: "Netflix 7 วัน จอส่วนตัว", price: 42 },
+              { id: "nf-c-7d-ptv", name: "Netflix 7 วัน TV จอส่วนตัว", price: 57 },
+              { id: "nf-c-30d-p", name: "Netflix 30 วัน จอส่วนตัว", price: 122 },
+              { id: "nf-c-30d-ptv", name: "Netflix 30 วัน TV จอส่วนตัว", price: 192 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "iqiyi",
+        category: "streaming",
+        name: "iQIYI",
+        badge: "iQ",
+        color: "#00BE06",
+        subtitle: "แพ็กเกจ 7 วัน และ 30 วัน",
+        groups: [
+          {
+            label: "แพ็กเกจ iQIYI",
+            items: [
+              { id: "iq-7", name: "iQIYI 7 วัน", price: 15 },
+              { id: "iq-30", name: "iQIYI 30 วัน", price: 27 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "youku",
+        category: "streaming",
+        name: "YOUKU",
+        badge: "YK",
+        color: "#1B8CFF",
+        subtitle: "แพ็กเกจ 7 วัน, 30 วัน และ 60 วัน",
+        groups: [
+          {
+            label: "แพ็กเกจ Youku",
+            items: [
+              { id: "yk-7", name: "Youku 7 วัน", price: 20 },
+              { id: "yk-30", name: "Youku 30 วัน", price: 32 },
+              { id: "yk-60", name: "Youku 60 วัน", price: 57 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "wetv",
+        category: "streaming",
+        name: "WETV",
+        badge: "We",
+        color: "#FF6A00",
+        subtitle: "แพ็กเกจ 7 วัน และ 30 วัน",
+        groups: [
+          {
+            label: "แพ็กเกจ WeTV",
+            items: [
+              { id: "wt-7", name: "WeTV 7 วัน", price: 15 },
+              { id: "wt-30", name: "WeTV 30 วัน", price: 27 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "viu",
+        category: "streaming",
+        name: "VIU",
+        badge: "viu",
+        color: "#E8A800",
+        subtitle: "แพ็กเกจหาร 4 และหาร 5",
+        groups: [
+          {
+            label: "แพ็กเกจ VIU",
+            items: [
+              { id: "viu-7-4", name: "VIU 7 วัน หาร 4", price: 12 },
+              { id: "viu-30-4", name: "VIU 30 วัน หาร 4", price: 20 },
+              { id: "viu-7-5", name: "VIU 7 วัน หาร 5", price: 10 },
+              { id: "viu-30-5", name: "VIU 30 วัน หาร 5", price: 15 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "bilibili",
+        category: "streaming",
+        name: "BILIBILI",
+        badge: "Bili",
+        color: "#FB7299",
+        subtitle: "แพ็กเกจ 7 วัน, 30 วัน และ 60 วัน",
+        groups: [
+          {
+            label: "แพ็กเกจ Bilibili",
+            items: [
+              { id: "bili-7", name: "Bilibili 7 วัน", price: 20 },
+              { id: "bili-30", name: "Bilibili 30 วัน", price: 32 },
+              { id: "bili-60", name: "Bilibili 60 วัน", price: 52 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "disney",
+        category: "streaming",
+        name: "DISNEY+",
+        badge: "D+",
+        color: "#113CCF",
+        subtitle: "แพ็กเกจ 1 ถึง 30 วัน",
+        groups: [
+          {
+            label: "แพ็กเกจ Disney+",
+            items: [
+              { id: "dis-1", name: "Disney 1 วัน", price: 20 },
+              { id: "dis-2", name: "Disney 2 วัน", price: 27 },
+              { id: "dis-3", name: "Disney 3 วัน", price: 32 },
+              { id: "dis-7", name: "Disney 7 วัน", price: 52 },
+              { id: "dis-30", name: "Disney 30 วัน", price: 87 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "prime",
+        category: "streaming",
+        name: "PRIME VIDEO",
+        badge: "Prime",
+        color: "#00A8E1",
+        subtitle: "แพ็กเกจหาร 2 และจอส่วนตัว",
+        groups: [
+          {
+            label: "แพ็กเกจ Prime Video",
+            items: [
+              { id: "prm-7-2", name: "Prime 7 วัน หาร 2", price: 15 },
+              { id: "prm-30-2", name: "Prime 30 วัน หาร 2", price: 32 },
+              { id: "prm-7-p", name: "Prime 7 วัน จอส่วนตัว", price: 20 },
+              { id: "prm-30-p", name: "Prime 30 วัน จอส่วนตัว", price: 52 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "trueid",
+        category: "streaming",
+        name: "TRUEID",
+        badge: "ID",
+        color: "#D9232E",
+        subtitle: "แพ็กเกจ 7 วัน ถึง 365 วัน",
+        groups: [
+          {
+            label: "แพ็กเกจ TrueID",
+            items: [
+              { id: "tid-7", name: "TrueID 7 วัน", price: 15 },
+              { id: "tid-30", name: "TrueID 30 วัน", price: 20 },
+              { id: "tid-60", name: "TrueID 60 วัน", price: 42 },
+              { id: "tid-365", name: "TrueID 365 วัน", price: 197 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "meitu",
+        category: "streaming",
+        name: "MEITU",
+        badge: "MT",
+        color: "#E84A8A",
+        subtitle: "แพ็กเกจ 7 วัน และ 30 วัน",
+        groups: [
+          {
+            label: "แพ็กเกจ Meitu",
+            items: [
+              { id: "mt-7", name: "Meitu 7 วัน", price: 62 },
+              { id: "mt-30", name: "Meitu 30 วัน", price: 107 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "youtube",
+        category: "streaming",
+        name: "YOUTUBE",
+        badge: "YT",
+        color: "#FF0033",
+        subtitle: "แพ็กเกจ 30 วัน เมลลูกค้า และเมลร้าน",
+        groups: [
+          {
+            label: "แพ็กเกจ YouTube",
+            items: [
+              { id: "yt-30-cus", name: "YouTube 30 วัน เมลลูกค้า", price: 20 },
+              { id: "yt-30-shop", name: "YouTube 30 วัน เมลร้าน", price: 52 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "chatgpt",
+        category: "ai",
+        name: "CHATGPT GO",
+        badge: "AI",
+        color: "#10A37F",
+        subtitle: "แพ็กเกจหาร 4 และหาร 5",
+        groups: [
+          {
+            label: "แพ็กเกจ ChatGPT Go",
+            items: [
+              { id: "gpt-1-4", name: "ChatGPT Go 1 วัน หาร 4", price: 36 },
+              { id: "gpt-7-4", name: "ChatGPT Go 7 วัน หาร 4", price: 81 },
+              { id: "gpt-30-4", name: "ChatGPT Go 30 วัน หาร 4", price: 141 },
+              { id: "gpt-1-5", name: "ChatGPT Go 1 วัน หาร 5", price: 26 },
+              { id: "gpt-7-5", name: "ChatGPT Go 7 วัน หาร 5", price: 56 },
+              { id: "gpt-30-5", name: "ChatGPT Go 30 วัน หาร 5", price: 111 }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const CATEGORIES = [
+      { key: "all", label: "ทั้งหมด" },
+      { key: "netflix", label: "🎬 Netflix" },
+      { key: "streaming", label: "🌷 Streaming & Apps" },
+      { key: "ai", label: "💗 ChatGPT Go" }
+    ];
+
+    let activeCategory = "all";
+    let activeApp = "all";
+    const cart = new Map();
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function selectCategory(catKey) {
+      activeCategory = catKey;
+      activeApp = "all";
+      renderFilters();
+      renderStore();
+    }
+
+    function selectApp(appId) {
+      activeApp = appId;
+      renderFilters();
+      renderStore();
+    }
+
+    function renderFilters() {
+      const catContainer = document.getElementById("categoryPills");
+      catContainer.innerHTML = CATEGORIES.map(c => `
+        <button
+          class="pill ${activeCategory === c.key ? "active" : ""}"
+          type="button"
+          onclick="selectCategory('${c.key}')"
+        >${c.label}</button>
+      `).join("");
+
+      const visibleApps = CATALOG.filter(app => activeCategory === "all" || app.category === activeCategory);
+      const appContainer = document.getElementById("appPills");
+      appContainer.innerHTML = [
+        `<button class="pill ${activeApp === "all" ? "active" : ""}" type="button" onclick="selectApp('all')">ทุกแอปในหมวด</button>`,
+        ...visibleApps.map(app => `
+          <button
+            class="pill ${activeApp === app.id ? "active" : ""}"
+            type="button"
+            onclick="selectApp('${app.id}')"
+          >${app.name}</button>
+        `)
+      ].join("");
+    }
+
+    function renderStore() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const container = document.getElementById("storeSections");
+
+      const filteredApps = CATALOG
+        .filter(app => activeCategory === "all" || app.category === activeCategory)
+        .filter(app => activeApp === "all" || app.id === activeApp)
+        .map(app => {
+          const groups = app.groups
+            .map(g => ({
+              label: g.label,
+              items: g.items.filter(item =>
+                !q ||
+                item.name.toLowerCase().includes(q) ||
+                app.name.toLowerCase().includes(q) ||
+                `${item.price}฿`.includes(q)
+              )
+            }))
+            .filter(g => g.items.length > 0);
+          return { ...app, groups };
+        })
+        .filter(app => app.groups.length > 0);
+
+      if (filteredApps.length === 0) {
+        container.innerHTML = `
+          <div class="app-card" style="text-align:center;">
+            ไม่พบแพ็กเกจที่ค้นหา ลองพิมพ์คำค้นอื่นดูนะคะ
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredApps.map(app => `
+        <section class="app-card" id="app-${app.id}">
+          <div class="app-header">
+            <div class="app-title-wrap">
+              <div class="app-icon" style="background:${app.color};">${app.badge}</div>
+              <div>
+                <div class="app-name">${app.name}</div>
+                <div class="app-sub">${app.subtitle}</div>
+              </div>
+            </div>
+          </div>
+
+          ${app.groups.map(group => `
+            <div class="group-label">${group.label}</div>
+            <div class="items-grid">
+              ${group.items.map(item => `
+                <div class="plan-box">
+                  <div class="plan-name">${item.name}</div>
+                  <div class="plan-footer">
+                    <span class="price-tag">${item.price}฿</span>
+                    <button class="add-btn" type="button" onclick="addToCart('${app.name}', '${item.id}', '${item.name.replace(/'/g, "\\'")}', ${item.price})">
+                      + เลือก
+                    </button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `).join("")}
+        </section>
+      `).join("");
+    }
+
+    function addToCart(appName, id, name, price) {
+      const current = cart.get(id);
+      if (current) {
+        current.qty += 1;
+      } else {
+        cart.set(id, { id, appName, name, price, qty: 1 });
+      }
+      renderCart();
+      showToast(`เพิ่ม "${name}" แล้วค่ะ`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.get(id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart.delete(id);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      let totalCount = 0;
+      let totalPrice = 0;
+      const entries = Array.from(cart.values());
+
+      entries.forEach(item => {
+        totalCount += item.qty;
+        totalPrice += item.price * item.qty;
+      });
+
+      document.getElementById("cartCount").textContent = totalCount;
+      document.getElementById("cartTotal").textContent = `${totalPrice}฿`;
+
+      const listEl = document.getElementById("cartList");
+      const summaryEl = document.getElementById("orderSummaryText");
+
+      if (entries.length === 0) {
+        listEl.innerHTML = `<div class="cart-item">ยังไม่ได้เลือกแพ็กเกจเลยค่ะ กด "+ เลือก" เพื่อเพิ่มรายการได้เลย</div>`;
+        summaryEl.value = `🎀 KHAI MUKK SCHOP ♡\nสั่งซื้อทาง LINE: ${LINE_LINK}`;
+        return;
+      }
+
+      listEl.innerHTML = entries.map(item => `
+        <div class="cart-item">
+          <div>
+            <div style="font-size:14px;font-weight:700;">${item.name}</div>
+            <div style="font-size:12px;color:var(--berry-soft);">${item.price}฿ x ${item.qty} = <strong>${item.price * item.qty}฿</strong></div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" type="button" onclick="changeQty('${item.id}', -1)">-</button>
+            <span style="min-width:20px;text-align:center;font-weight:700;">${item.qty}</span>
+            <button class="qty-btn" type="button" onclick="changeQty('${item.id}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      const lines = entries.map(item => `• ${item.name} x${item.qty} — ${item.price * item.qty}฿`);
+      summaryEl.value = [
+        "🎀 สั่งซื้อสินค้า KHAI MUKK SCHOP ♡",
+        ...lines,
+        `รวมทั้งหมด: ${totalPrice}฿`,
+        `ติดต่อ LINE: ${LINE_LINK}`
+      ].join("\n");
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById("drawerBackdrop").classList.toggle("open", open);
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === "drawerBackdrop") {
+        toggleDrawer(false);
+      }
+    }
+
+    function copyOrderText() {
+      const text = document.getElementById("orderSummaryText").value;
+      navigator.clipboard.writeText(text).then(() => showToast("คัดลอกสรุปออเดอร์แล้วค่ะ"));
+    }
+
+    function copyFullPriceList() {
+      const blocks = CATALOG.map(app => {
+        const groupText = app.groups.map(g => {
+          const rows = g.items.map(i => `• ${i.name} — ${i.price}฿`).join("\n");
+          return `${g.label}\n${rows}`;
+        }).join("\n\n");
+        return `【 ${app.name} 】\n${groupText}`;
+      }).join("\n\n━━━━━━━━━━━━━━━━━━━━\n\n");
+
+      const full = `${blocks}\n\n🎀 ORDER NOW ♡ KHAI MUKK SCHOP ♡\n💌 LINE : ${LINE_LINK}`;
+      navigator.clipboard.writeText(full).then(() => showToast("คัดลอกเรทแยกแอปทั้งหมดแล้วค่ะ"));
+    }
+
+    renderFilters();
+    renderStore();
+    renderCart();
+  </script>
+</body>
+</html>
